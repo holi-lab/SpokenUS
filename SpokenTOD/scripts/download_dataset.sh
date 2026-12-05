@@ -407,13 +407,31 @@ download_spokenwoz() {
 download_saa() {
   local target_dir="$DATA_DIR/SpeechAccentArchive"
   ensure_dir "$DATA_DIR"
-  
+
+  # selected_speakers.csv ships with the repository inside this directory.
+  # A directory holding nothing else is not an earlier download, and the
+  # manifest has to survive a forced re-download.
+  local manifest="$target_dir/selected_speakers.csv"
+  local saved_manifest=""
+  if [[ -f "$manifest" ]]; then
+    if [[ -n "$(find "$target_dir" -mindepth 1 ! -name selected_speakers.csv -print -quit)" && "$FORCE" != "1" ]]; then
+      die "Target datasets exist: $target_dir (set FORCE=1 to overwrite)"
+    fi
+    saved_manifest="$(mktemp)"
+    cp "$manifest" "$saved_manifest"
+    rm -rf "$target_dir"
+  fi
+
   maybe_clear_dir "$target_dir"
-  
+
   local url="${SAA_URL:-$SAA_URL_DEFAULT}"
   require_url "SAA" "$url"
-  
+
   download_and_extract "$url" "$target_dir"
+
+  if [[ -n "$saved_manifest" ]]; then
+    mv "$saved_manifest" "$manifest"
+  fi
 }
 
 download_all() {

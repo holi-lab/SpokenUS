@@ -41,4 +41,4 @@ uv sync --extra normalization
 
 ## License
 
-SpokenTOD contains data derived from multiple source datasets, and each source-specific license governs its derived portion. The included `spokenwoz_MUL1830` example is derived from [SpokenWOZ](https://spokenwoz.github.io/) and is therefore distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See the [SpokenTOD dataset card](https://huggingface.co/datasets/holi-lab/SpokenTOD) for the complete licensing and attribution requirements.
+SpokenTOD contains data derived from multiple source datasets, and each source-specific license governs its derived portion. The included [`SpokenTOD/samples/SpokenWOZ.json`](SpokenTOD/samples/SpokenWOZ.json) example is derived from [SpokenWOZ](https://spokenwoz.github.io/) and is therefore distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See the [SpokenTOD dataset card](https://huggingface.co/datasets/holi-lab/SpokenTOD) for the complete licensing and attribution requirements.
