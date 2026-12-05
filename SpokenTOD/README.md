@@ -250,14 +250,25 @@ SpokenTOD project and any relevant original source datasets.
 
 If you use this pipeline or dataset, please cite our paper and the original source datasets (SpokenWOZ, EmoWOZ, SGD, TaskMaster-2, ABCD, SpeechAccentArchive) and Qwen3-TTS.
 
-```
-@misc{lee2026spokenusspokenusersimulator,
-      title={SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue}, 
-      author={Jonggeun Lee and Junseong Pyo and Jeongmin Park and Yohan Jo},
-      year={2026},
-      eprint={2603.16783},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2603.16783}, 
+```bibtex
+@inproceedings{lee-etal-2026-spokenus,
+    title = "{S}poken{US}: A Spoken User Simulator for Task-Oriented Dialogue",
+    author = "Lee, Jonggeun  and
+      Pyo, Junseong  and
+      Park, Jeongmin  and
+      Jo, Yohan",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.87/",
+    doi = "10.18653/2026.emnlp-main.87",
+    pages = "2035--2070",
+    ISBN = "979-8-89176-459-0"
 }
 ```

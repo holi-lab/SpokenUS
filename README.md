@@ -24,16 +24,25 @@ uv sync --extra normalization
 ## Citation
 
 ```bibtex
-@article{lee2026spokenus,
-  title={{SpokenUS}: A Spoken User Simulator for Task-Oriented Dialogue},
-  author={Lee, Jonggeun and Pyo, Junseong and Park, Jeongmin and Jo, Yohan},
-  journal={arXiv preprint arXiv:2603.16783},
-  year={2026},
-  doi={10.48550/arXiv.2603.16783},
-  url={https://arxiv.org/abs/2603.16783},
-  eprint={2603.16783},
-  archivePrefix={arXiv},
-  primaryClass={cs.CL}
+@inproceedings{lee-etal-2026-spokenus,
+    title = "{S}poken{US}: A Spoken User Simulator for Task-Oriented Dialogue",
+    author = "Lee, Jonggeun  and
+      Pyo, Junseong  and
+      Park, Jeongmin  and
+      Jo, Yohan",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.87/",
+    doi = "10.18653/2026.emnlp-main.87",
+    pages = "2035--2070",
+    ISBN = "979-8-89176-459-0"
 }
 ```
 
