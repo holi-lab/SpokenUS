@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue - Jonggeun Lee, Junseong Pyo, Jeongmin Park, Yohan Jo">
+  <meta name="description" content="SpokenUS introduces SpokenTOD and a spoken user simulator for task-oriented dialogue, modeling barge-in, disfluency, emotion, and cross-turn slots.">
+  <meta name="keywords" content="SpokenUS, SpokenTOD, task-oriented dialogue, spoken user simulator, spoken dialogue systems, user simulation, barge-in, disfluency, emotional prosody, cross-turn slots">
+  <meta name="author" content="Jonggeun Lee, Junseong Pyo, Jeongmin Park, Yohan Jo">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  <link rel="canonical" href="https://holi-lab.github.io/SpokenUS/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HOLI Lab">
+  <meta property="og:title" content="SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue">
+  <meta property="og:description" content="SpokenUS introduces SpokenTOD and a spoken user simulator for task-oriented dialogue, modeling barge-in, disfluency, emotion, and cross-turn slots.">
+  <meta property="og:url" content="https://holi-lab.github.io/SpokenUS/">
+  <meta property="article:published_time" content="2026-03-17T16:58:47Z">
+  <meta property="article:author" content="Jonggeun Lee">
+  <meta property="article:author" content="Junseong Pyo">
+  <meta property="article:author" content="Jeongmin Park">
+  <meta property="article:author" content="Yohan Jo">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="task-oriented dialogue">
+  <meta property="article:tag" content="spoken user simulation">
+  <meta property="article:tag" content="spoken dialogue systems">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue">
+  <meta name="twitter:description" content="SpokenUS introduces SpokenTOD and a spoken user simulator for task-oriented dialogue, modeling barge-in, disfluency, emotion, and cross-turn slots.">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue">
+  <meta name="citation_author" content="Lee, Jonggeun">
+  <meta name="citation_author" content="Pyo, Junseong">
+  <meta name="citation_author" content="Park, Jeongmin">
+  <meta name="citation_author" content="Jo, Yohan">
+  <meta name="citation_publication_date" content="2026/10">
+  <meta name="citation_conference_title" content="Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing">
+  <meta name="citation_publisher" content="Association for Computational Linguistics">
+  <meta name="citation_firstpage" content="2035">
+  <meta name="citation_lastpage" content="2070">
+  <meta name="citation_arxiv_id" content="2603.16783">
+  <meta name="citation_doi" content="10.18653/2026.emnlp-main.87">
+  <meta name="citation_abstract_html_url" content="https://aclanthology.org/2026.emnlp-main.87/">
+  <meta name="citation_pdf_url" content="https://aclanthology.org/2026.emnlp-main.87.pdf">
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue
+ - Jonggeun Lee, Junseong Pyo, Jeongmin Park, Yohan Jo | Academic Research</title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css?v=20261220">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+	"@context": "https://schema.org",
+	"@type": "ScholarlyArticle",
+	"headline": "SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue",
+	"description": "SpokenUS introduces SpokenTOD and a spoken user simulator for task-oriented dialogue, modeling barge-in, disfluency, emotion, and cross-turn slots.",
+	"author": [
+	  {
+	    "@type": "Person",
+        "name": "Jonggeun Lee",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Graduate School of Data Science, Seoul National University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Junseong Pyo",
+        "affiliation": {
+          "@type": "Organization",
+	      "name": "Graduate School of Data Science, Seoul National University"
+	    }
+	  },
+	  {
+	    "@type": "Person",
+	    "name": "Jeongmin Park",
+	    "affiliation": {
+	      "@type": "Organization",
+	      "name": "Department of Computer Science and Engineering, Seoul National University"
+	    }
+	  },
+	  {
+	    "@type": "Person",
+	    "name": "Yohan Jo",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Graduate School of Data Science, Seoul National University"
+        }
+	  }
+	],
+	"datePublished": "2026-03-17",
+	"publisher": {
+	  "@type": "Organization",
+	  "name": "Association for Computational Linguistics"
+	},
+	"url": "https://holi-lab.github.io/SpokenUS/",
+	"sameAs": [
+	  "https://aclanthology.org/2026.emnlp-main.87/",
+	  "https://doi.org/10.18653/2026.emnlp-main.87",
+	  "https://arxiv.org/abs/2603.16783",
+	  "https://doi.org/10.48550/arXiv.2603.16783"
+	],
+	"identifier": [
+	  "doi:10.18653/2026.emnlp-main.87",
+	  "arXiv:2603.16783",
+	  "doi:10.48550/arXiv.2603.16783"
+	],
+	"keywords": ["SpokenUS", "SpokenTOD", "task-oriented dialogue", "spoken user simulator", "spoken dialogue systems", "user simulation", "barge-in", "disfluency", "emotional prosody", "cross-turn slots"],
+	"abstract": "Robust task-oriented spoken dialogue agents require exposure to the full diversity of how people interact through speech. Building spoken user simulators that address this requires large-scale spoken task-oriented dialogue (TOD) data encompassing spoken user behaviors, yet existing datasets are limited in scale and domain coverage, with no systematic pipeline for augmenting them. To address this, we introduce SpokenTOD, a spoken TOD dataset of 52,390 dialogues and 1,034 hours of speech augmented with four spoken user behaviors -- cross-turn slots, barge-in, disfluency, and emotional prosody -- across diverse speakers and domains. Building on SpokenTOD, we present SpokenUS, a spoken user simulator grounded in TOD with a dedicated architecture for barge-in. SpokenUS achieves comparable goal coverage to significantly larger models while substantially outperforming all baselines in Human MOS, disclosing slot values gradually across the dialogue as humans do rather than front-loading them. Further analysis confirms that SpokenUS's spoken behaviors pose meaningful challenges to downstream agents, making it a practical tool for training and evaluating more robust spoken dialogue systems.",
+	"citation": "Lee, Jonggeun, Junseong Pyo, Jeongmin Park, and Yohan Jo. 2026. SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing, pages 2035-2070, Budapest, Hungary. Association for Computational Linguistics.",
+	"isAccessibleForFree": true,
+	"license": "https://creativecommons.org/licenses/by/4.0/",
+	"mainEntity": {
+	  "@type": "WebPage",
+	  "@id": "https://holi-lab.github.io/SpokenUS/"
+	},
+	"about": [
+	  {
+	    "@type": "Thing",
+	    "name": "Task-oriented dialogue"
+	  },
+	  {
+	    "@type": "Thing", 
+	    "name": "Spoken user simulation"
+	  },
+	  {
+	    "@type": "Thing",
+	    "name": "Spoken dialogue systems"
+	  }
+	]
+  }
+  </script>
+  
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	"name": "HOLI Lab",
+	"url": "https://github.com/holi-lab",
+	"logo": "https://holi-lab.github.io/SpokenUS/static/images/favicon.ico",
+	"sameAs": [
+	  "https://github.com/holi-lab"
+	]
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- More Works Dropdown -->
+  <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
+      <i class="fas fa-flask"></i>
+      More Works
+      <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>More Works from Our Lab</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="works-list">
+        <a href="https://arxiv.org/abs/2601.04029" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>SpeakerSleuth: Can Large Audio-Language Models Judge Speaker Consistency across Multi-turn Dialogues?</h5>
+            <span class="work-venue">ACL 2026 (Main)</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/2510.07248" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Don't Adapt Small Language Models for Tools; Adapt Tool Schemas to the Models</h5>
+            <span class="work-venue">ACL 2026 (Main)</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/2509.24282" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>SimuHome: A Temporal- and Environment-Aware Benchmark for Smart Home LLM Agents</h5>
+            <span class="work-venue">ICLR 2026 (Oral)</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/2505.23026" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Context-Robust Knowledge Editing for Language Models</h5>
+            <span class="work-venue">ACL 2025 Findings</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/2510.07175" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Quantifying Data Contamination in Psychometric Evaluations of LLMs</h5>
+            <span class="work-venue">EACL 2026 Findings</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/2509.24319" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Dual Mechanisms of Value Expression: Intrinsic vs. Prompted Values in Large Language Models</h5>
+            <span class="work-venue">ICML 2026</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">SpokenUS: A Spoken User Simulator for Task-Oriented Dialogue</h1>
+            
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://jonggeun-lee.github.io" target="_blank">Jonggeun Lee</a><sup>1*</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://junseongpyo.github.io" target="_blank">Junseong Pyo</a><sup>1*</sup>,
+              </span>
+              <span class="author-block">
+                Jeongmin Park<sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://yohanjo.github.io/" target="_blank">Yohan Jo</a><sup>1&dagger;</sup>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Graduate School of Data Science, Seoul National University<br><sup>2</sup>Department of Computer Science and Engineering, Seoul National University<br>EMNLP 2026</span>
+              <span class="eql-cntrb"><small><br><sup>*</sup>Equal Contribution &nbsp; <sup>&dagger;</sup>Corresponding Author</small></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://aclanthology.org/2026.emnlp-main.87.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://github.com/holi-lab/SpokenUS" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/holi-lab/SpokenTOD" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-database"></i>
+                    </span>
+                    <span>Dataset</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2603.16783" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- Paper abstract -->
+<section class="section is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Robust voice agents require exposure 
+to the full diversity of how people interact through speech. However, obtaining enough spoken interactions is prohibitively expensive. Building spoken user simulators that address this requires large-scale spoken 
+task-oriented dialogue (TOD) data encompassing spoken user behaviors, 
+yet existing datasets are limited in scale and domain coverage, 
+with no systematic pipeline for augmenting them. To address 
+this, we introduce <b>SpokenTOD</b>, a spoken TOD dataset 
+of 52,390 dialogues and 1,034 hours of speech augmented with 
+four spoken user behaviors&mdash;cross-turn slots, barge-in, 
+disfluency, and emotional prosody&mdash;across diverse speakers 
+and domains. Building on SpokenTOD, we present <b>SpokenUS</b>, 
+a spoken user simulator grounded in TOD that decides when to speak through a dedicated turn-taking head. SpokenUS achieves comparable goal 
+coverage to significantly larger models while substantially 
+outperforming all baselines in Human MOS, disclosing slot values gradually across the dialogue as humans do rather than front-loading them. Further analysis confirms that SpokenUS's spoken behaviors pose meaningful challenges to voice agents, making it a practical tool 
+for evaluating more robust spoken dialogue systems.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <div class="content">
+          <h2 class="title is-3">Spoken User Behaviors</h2>
+          <p class="has-text-centered">
+              <img src="static/images/spoken_user_behavior.png" alt="Spoken User Behavior Taxonomy" class="blend-img-background center-image behavior-taxonomy-img" style="max-width: 100%; height: auto;" loading="lazy">
+            </p>
+            <p>
+               Unlike clean, text-based exchanges, natural human spoken interactions are characterized by spontaneous and diverse behaviors. To build and evaluate robust spoken dialogue systems, this work defines four key spoken user behaviors. These include <strong>Cross-turn slots</strong>, where complex information is provided incrementally across multiple turns; <strong>Barge-in</strong>, where the user interrupts the system mid-utterance; <strong>Disfluency</strong>, which captures real-time speech imperfections like hesitations and self-repairs; and <strong>Emotion</strong>, reflecting the speaker's emotional state through prosody.   
+            </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <div class="content">
+          <h2 class="title is-3">SpokenTOD</h2>
+            <div class="is-hidden-mobile" style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin: 1.25rem auto 1.5rem; background-color: #fff; padding: 1rem; border-radius: 8px;">
+              <img src="static/images/fig_main.png" alt="SpokenTOD Dataset Construction Pipeline" class="blend-img-background" style="flex: 0 1 60%; max-width: 60%; min-width: min(100%, 320px); height: auto;" loading="lazy">
+              <div style="display: flex; flex: 0 1 34%; min-width: min(100%, 240px); flex-direction: column; gap: 1rem;">
+                <img src="static/images/stat_1.png" alt="SpokenTOD statistic 1" class="blend-img-background" style="width: 100%; height: auto;" loading="lazy">
+                <img src="static/images/stat_2.png" alt="SpokenTOD statistic 2" class="blend-img-background" style="width: 100%; height: auto;" loading="lazy">
+              </div>
+            </div>
+            <div class="is-hidden-tablet" style="display: flex; flex-direction: column; gap: 1rem; margin: 1.25rem auto 1.5rem; background-color: #fff; padding: 1rem; border-radius: 8px;">
+              <img src="static/images/fig_main.png" alt="SpokenTOD Dataset Construction Pipeline" class="blend-img-background" style="width: 100%; max-width: 100%; height: auto;" loading="lazy">
+              <img src="static/images/stat_1.png" alt="SpokenTOD statistic 1" class="blend-img-background" style="width: 100%; max-width: 100%; height: auto;" loading="lazy">
+              <img src="static/images/stat_2.png" alt="SpokenTOD statistic 2" class="blend-img-background" style="width: 100%; max-width: 100%; height: auto;" loading="lazy">
+            </div>
+            <p>
+                  <strong>SpokenTOD</strong> is a large-scale spoken task-oriented dialogue (TOD) dataset created by augmenting existing text-based corpora with the four spoken user behaviors. The dataset encompasses 52,390 dialogues and 1,034 hours of synthesized speech. By utilizing a diverse pool of 542 distinct speakers, it effectively simulates a wide range of real-world user voices and accents. Through a systematic and automated augmentation pipeline, cross-turn slots, barge-ins, disfluencies, and emotion labels are naturally injected into the text dialogues before being synthesized into high-quality speech.
+            </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <div class="content">
+          <h2 class="title is-3">SpokenUS</h2>
+         <p>
+              <img src="static/images/fig_method.png" alt="SpokenUS Simulator Architecture" class="blend-img-background center-image" style="max-width: 100%; height: auto;" loading="lazy">
+            </p>
+            <p>
+                  Built upon SpokenTOD, <strong>SpokenUS</strong> is a spoken user simulator grounded in TOD knowledge with a dedicated architecture for handling proactive turn-taking. The simulator operates in three sequential modes: <strong>Listening Mode</strong>, which continuously monitors incoming assistant speech to determine the exact timing for an interruption; <strong>Pre-scripting Mode</strong>, which generates a structured text transcript interleaved with explicit emotion and disfluency tags; and <strong>Speaking Mode</strong>, which autoregressively synthesizes the generated transcript into speech. By disclosing slot values gradually across the dialogue—just as humans do—SpokenUS achieves highly competitive goal coverage and substantially outperforms significantly larger omni models in speech naturalness.
+            </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <div class="content">
+          <h2 class="title is-3">Results</h2>
+          
+          <p>
+            Our evaluation demonstrates that SpokenUS achieves <b>highly competitive goal coverage and speech quality</b>. It achieves a Goal Alignment of 0.82 and an average Human MOS of 4.06, outperforming comparable-sized baselines and surpassing significantly larger omni models in speech naturalness. Unlike existing models that front-load information, SpokenUS discloses slot values gradually across multiple turns, mirroring natural human conversations. Furthermore, testing downstream dialogue agents reveals that SpokenUS presents a substantially greater challenge. Agents show significant performance drops when facing SpokenUS, confirming that its realistic spoken behaviors provide a rigorous and practical testbed for evaluating robust spoken dialogue systems.
+          </p>
+          <img src="static/images/table_main.png" alt="Main result" style="flex: 1 1 260px; min-width: min(100%, 240px); width: 100%; height: auto;" loading="lazy">
+          <div style="display: flex; align-items: flex-start; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem auto 1.25rem; background-color: #fff; padding: 1rem; border-radius: 8px;">
+            <img src="static/images/figure_4.png" alt="Cumulative goal slots result" style="flex: 1 1 260px; min-width: min(100%, 240px); width: 100%; height: auto;" loading="lazy">
+            <div style="display: flex; flex: 1 1 260px; min-width: min(100%, 240px); flex-direction: column; gap: 1rem;">
+              <img src="static/images/table_5.png" alt="Alternative assistant result" style="width: 100%; height: auto;" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- <section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <div class="content">
+          <h2 class="title is-3">Poster</h2>
+          <object type="application/pdf" data="static/pdfs/SpokenUS_Poster.pdf" width="100%" height="600px" loading="lazy">
+            Browser does not support PDFs. Please download the PDF to view it: <a href="static/pdfs/SpokenUS_Poster.pdf" target="_blank">Download PDF</a>.
+          </object>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+<!--BibTex citation -->
+<section class="section is-light" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+        <i class="fas fa-copy"></i>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+    <pre id="bibtex-code"><code>@inproceedings{lee-etal-2026-spokenus,
+    title = "{S}poken{US}: A Spoken User Simulator for Task-Oriented Dialogue",
+    author = "Lee, Jonggeun  and
+      Pyo, Junseong  and
+      Park, Jeongmin  and
+      Jo, Yohan",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.87/",
+    doi = "10.18653/2026.emnlp-main.87",
+    pages = "2035--2070",
+    ISBN = "979-8-89176-459-0"
+}</code></pre>
+  </div>
+</section>
+<!--End BibTex citation -->
+
+  </main>
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>
