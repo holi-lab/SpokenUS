@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spokenus"
+version = "0.1.0"
+description = "SpokenUS: a spoken user simulator for task-oriented dialogue"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "torch",
+    "torchaudio",
+    "transformers>=4.51,<5",
+    "hyperpyyaml",
+    "numpy",
+    "soundfile",
+    "onnxruntime",
+    "omegaconf",
+    "einops",
+    "x-transformers",
+    "diffusers",
+    "librosa",
+    "scipy",
+    "tqdm",
+    "python-dotenv",
+    "openai-whisper",
+    "inflect",
+    "regex",
+    "conformer",
+    "lightning",
+]
+
+[project.optional-dependencies]
+train = ["pyarrow", "pandas", "wandb", "tensorboard", "accelerate>=0.26.0"]
+
+[tool.setuptools.packages.find]
+include = ["spokenus*", "stage1*"]

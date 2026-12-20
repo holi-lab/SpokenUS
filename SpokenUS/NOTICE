@@ -1,0 +1,8 @@
+SpokenUS
+
+This product includes software from CosyVoice (https://github.com/FunAudioLLM/CosyVoice),
+licensed under the Apache License 2.0. See spokenus/vendor/README.md for the files and
+the upstream commits they were taken from.
+
+This product includes software from Matcha-TTS (https://github.com/shivammehta25/Matcha-TTS),
+licensed under the MIT License. See spokenus/vendor/matcha/LICENSE.

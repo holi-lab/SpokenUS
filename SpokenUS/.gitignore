@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+*.pt
+*.onnx
+exp/
+outputs/
+logs/
+tests/
+.pytest_cache/
+local/
+experiments/
+tensorboard/
+*.egg-info/
+models/
+/data/

@@ -1,0 +1,83 @@
+__set_seed1: !apply:random.seed [1986]
+__set_seed2: !apply:numpy.random.seed [1986]
+__set_seed3: !apply:torch.manual_seed [1986]
+__set_seed4: !apply:torch.cuda.manual_seed_all [1986]
+
+stage1_dir: null   # Stage 1 model and tokenizer folder (SPOKENUS_STAGE1_DIR)
+
+llm_input_size: 2048   # Qwen2.5-3B hidden size
+llm_output_size: 2048
+
+# The Stage 1 tokenizer, used unchanged: text ids must match the Stage 1
+# embedding table and the pre-tokenized training data.
+tokenizer: !apply:spokenus.tokenizer.load_stage1_tokenizer
+    token_path: !ref <stage1_dir>
+    skip_special_tokens: False
+
+llm: !new:spokenus.model.llm.TODUserSimulatorLM
+    llm_input_size: !ref <llm_input_size>
+    llm_output_size: !ref <llm_output_size>
+    speech_token_size: 6561
+    llm: !new:spokenus.model.llm.Qwen25Encoder
+        pretrain_path: !ref <stage1_dir>
+        tokenizer: !ref <tokenizer>
+    sampling: !name:spokenus.vendor.cosyvoice.utils.common.ras_sampling
+        top_p: 0.8
+        top_k: 25
+        win_size: 10
+        tau_r: 0.1
+
+# Data pipeline steps. Text and speech are already tokenized in the parquet
+# files (tools/prepare_tod_parquet.py).
+allowed_special: 'all'
+parquet_opener: !name:spokenus.data.processor.tod_parquet_opener
+filter: !name:spokenus.data.processor.tod_filter
+    token_max_length: 500
+    token_min_length: 1
+# Replace the transcript of a user turn by an empty one, so that the model
+# also learns to speak without writing the transcript first.
+empty_transcript: !name:spokenus.data.processor.tod_maybe_empty_transcript
+    get_tokenizer: !ref <tokenizer>
+    allowed_special: !ref <allowed_special>
+    empty_transcript_prob: 0.3
+    enabled: True
+shuffle: !name:spokenus.data.processor.shuffle
+    shuffle_size: 1000
+expand_turns: !name:spokenus.data.processor.tod_expand_turns
+# Without this, a batch would be ten consecutive turns of one dialogue.
+shuffle_turns: !name:spokenus.data.processor.shuffle
+    shuffle_size: 2000
+batch: !name:spokenus.data.processor.batch
+    batch_type: 'static'
+    batch_size: 10
+padding: !name:spokenus.data.processor.tod_padding
+    use_spk_embedding: False
+
+data_pipeline: [
+    !ref <parquet_opener>,
+    !ref <filter>,
+    !ref <empty_transcript>,
+    !ref <shuffle>,
+    !ref <expand_turns>,   # one sample per turn
+    !ref <shuffle_turns>,
+    !ref <batch>,
+    !ref <padding>,
+]
+
+train_conf:
+    tag: spokenus_stage2
+    do_cv: False
+    optim: adamw
+    lr: 5e-5
+    optim_conf:
+        lr: 5e-5
+    scheduler: constantlr
+    scheduler_conf:
+        warmup_steps: 2500
+    max_steps: 12000
+    grad_clip: 1
+    accum_grad: 4
+    log_interval: 1
+    save_per_step: 1000
+    cv_max_batches: 100
+    backbone_freeze_steps: 0   # freeze the backbone for the first N steps (speech head warm-up)

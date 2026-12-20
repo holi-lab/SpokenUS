@@ -1,0 +1,72 @@
+# ------------------------------------------------------------------
+# TOD User Simulator Fine-tuning Configuration
+# Full fine-tuning (without LoRA) on Task-Oriented Dialogue data
+# ------------------------------------------------------------------
+experiment_type: finetuning
+output_dir: "stage1/outputs"
+
+# -----------------------
+# Model configuration
+# -----------------------
+llm_config:
+  model_name: "Qwen/Qwen2.5-3B"
+  use_base_model: false
+  model_size: null
+  model_path: null  # Set this if resuming from checkpoint
+
+# -----------------------
+# Fine-tuning configuration
+# -----------------------
+finetuning_configs:
+  - save_name: "tod_user_simulator_qwen25_3b"
+    finetuning_method: "standard"
+
+    # The run behind the released Stage 1 model (its training_args.bin), on 4 GPUs
+    num_train_epochs: 5
+    per_device_train_batch_size: 12
+    per_device_eval_batch_size: 12
+    gradient_accumulation_steps: 4  # Total batch size = 12 * 4 * num_gpus = 192
+
+    # Optimizer settings
+    learning_rate: 5e-5
+    weight_decay: 0.01
+    warmup_step_ratio: 0.2
+    lr_scheduler_type: "cosine"  # linear | cosine | constant | constant_with_warmup
+    gradient_clip_norm: 1.0
+
+    # Logging and evaluation
+    # 5, 50 and 400 steps with 39,430 training dialogues on 4 GPUs
+    logging_steps_ratio: 0.005
+    eval_steps_ratio: 0.049
+    save_step_ratio: 0.4
+    save_total_limit: 3
+
+    # Early stopping
+    early_stopping_patience: 5
+    early_stopping_threshold: 0.001
+    load_best_model_at_end: true
+    metric_for_best_model: "eval_loss"
+    greater_is_better: false
+
+    # LoRA disabled for full fine-tuning
+    lora_path: null
+    lora_configs: null
+
+# -----------------------
+# Dataset configuration
+# -----------------------
+dataset_configs:
+  - datasets: "tod_train"
+    splits:
+      - "train"
+      - "validation"
+    num_option: null
+    random_seed: 42
+    type: "tod"  # IMPORTANT: Set to "tod" to use TOD dataset
+    num_permutations: null
+    prompt_configs:
+      mcq_inst_versions: null
+      answer_format_versions: null
+      option_symbols: null
+      option_wrappers: null
+    reasoning_key: null  # Not used for TOD
